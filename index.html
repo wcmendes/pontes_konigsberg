@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-G86XWME6RH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    
+      gtag('config', 'G-G86XWME6RH');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pontes de Königsberg (Königsberg Bridges Game) - Prof. William Mendes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Pontes de Königsberg (Königsberg Bridges Game)</h1>
+        <p class="instructions">Clique nas pontes para atravessá-las. Cada ponte só pode ser usada uma vez.</p>
+
+        <div class="game-area">
+            <svg id="graph-svg" viewBox="0 0 500 400"></svg>
+            <div class="panel">
+                <div class="controls">
+                    <button id="reset-button">Reiniciar</button>
+                    <button id="undo-button">Desfazer</button>
+                    <div class="edge-buttons">
+                        <p>Teste as pontes:</p>
+                        <button onclick="handleEdgeClick('e1')">Ponte A-B (1)</button>
+                        <button onclick="handleEdgeClick('e2')">Ponte A-B (2)</button>
+                        <button onclick="handleEdgeClick('e3')">Ponte A-C</button>
+                        <button onclick="handleEdgeClick('e4')">Ponte A-D</button>
+                        <button onclick="handleEdgeClick('e5')">Ponte B-C</button>
+                        <button onclick="handleEdgeClick('e6')">Ponte B-D</button>
+                        <button onclick="handleEdgeClick('e7')">Ponte C-D</button>
+                    </div>
+                </div>
+                <div class="info">
+                    <p>Grau dos Vértices:</p>
+                    <ul id="vertex-degrees"></ul>
+                    <p>Veredito de Euler: <span id="euler-verdict"></span></p>
+                    <p>Pontes Restantes: <span id="bridges-remaining"></span></p>
+                </div>
+                <div class="status-messages">
+                    <p id="win-message" class="hidden">Parabéns! Você usou todas as pontes.</p>
+                    <p id="stuck-message" class="hidden">Sem movimentos válidos. Use Desfazer ou Reiniciar.</p>
+                </div>
+            </div>
+        </div>
+        <p class="explanation">Euler provou que com mais de 2 vértices de grau ímpar não há solução. Com dois ímpares existe um caminho (começa em um ímpar e termina no outro). Com zero ímpares, existe um circuito.</p>
+    </div>
+
+   
+    <footer>
+        <p>&copy; 2025 Estrutura de Dados - Königsberg Bridges Game - Prof. William Corrêa Mendes</p>
+        <br>Material educacional desenvolvido para fins acadêmicos. É permitida a reprodução, adaptação e distribuição, desde que seja <b>dado o devido crédito ao autor</b>. </br> 
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
+
